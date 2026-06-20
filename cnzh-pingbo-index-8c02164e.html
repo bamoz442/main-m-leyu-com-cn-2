@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平博 · 简明使用指南与访问说明</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #fbe9d2 0%, #f7d7b0 40%, #f3cea4 80%, #efc49a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+            line-height: 1.7;
+            color: #3d2a1c;
+        }
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(255, 251, 244, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 3.5rem;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 20px 40px -12px rgba(140, 80, 30, 0.25), 0 8px 16px rgba(0,0,0,0.05);
+            border: 1px solid rgba(253, 237, 218, 0.6);
+        }
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #7e4e2b, #a86f3f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+        }
+        .subhead {
+            font-size: 1.15rem;
+            color: #6f4e30;
+            border-left: 5px solid #d9a46a;
+            padding-left: 1.2rem;
+            margin: 0.75rem 0 2rem 0;
+            font-weight: 380;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem;
+        }
+        .card {
+            background: white;
+            border-radius: 2.5rem;
+            padding: 1.8rem 1.6rem;
+            box-shadow: 0 6px 14px rgba(110, 65, 30, 0.08);
+            border: 1px solid rgba(240, 215, 185, 0.5);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(120, 70, 30, 0.12);
+        }
+        .card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #5e3d25;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #eedac6;
+            padding-bottom: 0.4rem;
+        }
+        .card p {
+            font-size: 0.98rem;
+            color: #3f2d1e;
+            margin-bottom: 0.5rem;
+        }
+        .card ul {
+            list-style: none;
+            margin-top: 0.6rem;
+        }
+        .card li {
+            padding: 0.25rem 0 0.25rem 1.1rem;
+            position: relative;
+            font-size: 0.96rem;
+        }
+        .card li::before {
+            content: "·";
+            position: absolute;
+            left: 0.2rem;
+            color: #bd8759;
+            font-weight: bold;
+        }
+        .highlight-box {
+            background: #f7ede2;
+            border-radius: 2.5rem;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0;
+            border-left: 8px solid #c99765;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem 0.6rem;
+        }
+        .highlight-box p {
+            font-size: 1.05rem;
+            margin: 0;
+            color: #3f2d1c;
+        }
+        .faq-snip {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.2rem 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+            border: 1px solid #ecdac9;
+        }
+        .faq-snip strong {
+            display: block;
+            font-weight: 550;
+            color: #5c3c25;
+            margin-bottom: 0.25rem;
+            font-size: 1.02rem;
+        }
+        .faq-snip p {
+            font-size: 0.95rem;
+            color: #4d3625;
+        }
+        .btn-link {
+            display: inline-block;
+            background: #e3cbb4;
+            color: #3d291b;
+            text-decoration: none;
+            padding: 0.4rem 1.6rem;
+            border-radius: 40px;
+            font-weight: 450;
+            font-size: 1rem;
+            transition: all 0.2s;
+            border: 1px solid #ceaa89;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+        .btn-link:hover {
+            background: #dab692;
+            border-color: #b68455;
+            box-shadow: 0 4px 10px rgba(150, 80, 30, 0.15);
+            transform: scale(1.02);
+        }
+        .inline-link {
+            color: #855e39;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b48b66;
+            transition: border 0.2s;
+        }
+        .inline-link:hover {
+            border-bottom: 2px solid #7a532f;
+        }
+        .footer-note {
+            margin-top: 2.2rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #dfcbb6;
+            font-size: 0.9rem;
+            color: #6f543b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+        @media (max-width: 720px) {
+            .container { padding: 2rem 1.5rem; }
+            h1 { font-size: 2.2rem; }
+            .grid-2col { grid-template-columns: 1fr; gap: 1.5rem; }
+            .highlight-box { flex-direction: column; padding: 1.4rem; }
+            .faq-snip { padding: 1rem 1.2rem; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 1rem; }
+            .container { border-radius: 2.5rem; padding: 1.6rem 1.2rem; }
+            h1 { font-size: 1.9rem; }
+            .subhead { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>平博 · 简单使用手记</h1>
+    <div class="subhead">一份关于访问、功能与常见场景的轻量指南</div>
+
+    <!-- 摘要 / 开场 -->
+    <p style="font-size:1.05rem; margin-bottom: 1.8rem; max-width: 85%;">
+        如果你正在寻找一个信息集中、界面清晰的线上平台，<a href="https://cnzh-pingbo.com" class="inline-link">平博</a>或许是一个值得你花几分钟了解的选择。以下从几个实用角度做了梳理，不渲染，只陈述。
+    </p>
+
+    <!-- 两个卡片：亮点 + 使用建议 -->
+    <div class="grid-2col">
+        <div class="card">
+            <h3>✦ 功能亮点</h3>
+            <p>页面布局以实用为先，主要入口清晰，不需反复查找。几个值得留意的特点：</p>
+            <ul>
+                <li>首页直接呈现核心功能区，减少跳转层数</li>
+                <li>分类与筛选逻辑简单，适合快速定位</li>
+                <li>响应式设计在手机与平板下均保持可读性</li>
+                <li>帮助与常见问题区域位于显眼位置</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>✦ 使用建议</h3>
+            <p>初次接触时，不妨先花几分钟浏览整体结构：</p>
+            <ul>
+                <li>从上至下阅读首页，了解模块分布</li>
+                <li>尝试使用顶部的导航或菜单，查看分类逻辑</li>
+                <li>如有疑问可先查阅 FAQ 或页面底部的提示</li>
+                <li>建议使用最新版浏览器以获得更好兼容</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 场景说明 + 访问提醒 混合区域 -->
+    <div class="highlight-box">
+        <p style="flex: 1 1 100%; font-weight: 450; margin-bottom: 0.2rem;">🧭 常见场景 · 快速参考</p>
+        <p>▸ 想了解某类信息：先看首页分类，再选择对应入口。</p>
+        <p>▸ 移动端浏览：页面自适应，横竖屏均可正常阅读。</p>
+        <p>▸ 访问提醒：请确保网络环境稳定，并留意平台公告中的更新说明。</p>
+        <p style="margin-top: 0.3rem;">▸ 如需帮助，可先查阅站内引导页，或直接使用搜索功能。</p>
+    </div>
+
+    <!-- FAQ 摘要（两个简洁问答） -->
+    <div style="margin: 1.5rem 0 1rem;">
+        <div class="faq-snip">
+            <strong>问：是否需要注册才能浏览主要内容？</strong>
+            <p>大部分内容可直接浏览，部分交互功能可能需要创建账号。具体以页面实际提示为准。</p>
+        </div>
+        <div class="faq-snip">
+            <strong>问：页面加载缓慢或无法访问怎么办？</strong>
+            <p>可先检查网络连接，或稍后重试。也可以尝试清除浏览器缓存或更换其它网络环境。</p>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 (含链接句子) -->
+    <div style="background: #f4e6d9; border-radius: 2.5rem; padding: 1.2rem 1.8rem; margin: 1.5rem 0;">
+        <p style="font-size: 1rem; margin-bottom: 0.3rem;">
+            📎 如果你希望直接了解平台当前的内容与结构，可以访问 
+            <a href="https://cnzh-pingbo.com" class="btn-link" style="margin: 0 0.3rem;">平博</a> 
+            查看首页。页面会展示最新信息与模块安排，无需额外跳转。
+        </p>
+        <p style="font-size: 0.92rem; color: #5c4230; margin-top: 0.5rem;">
+            * 请注意：每个平台的使用体验会因个人网络与设备而异。建议自行判断与核对信息。
+        </p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>本页为概述性介绍 · 内容仅供参考</span>
+        <span>更新于 2025 · 实用指南</span>
+    </div>
+</div>
+</body>
+</html>
