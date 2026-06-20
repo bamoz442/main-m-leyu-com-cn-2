@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>熊猫体育 – 看清每一项运动</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f3f5f7;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            color: #1e2229;
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        /* Hero 区 */
+        .hero {
+            text-align: center;
+            padding: 3.2rem 1.5rem 2.8rem;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e6eaee;
+            margin-bottom: 2.2rem;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1f2937;
+            margin-bottom: 0.75rem;
+        }
+        .hero .sub {
+            font-size: 1.1rem;
+            color: #58616c;
+            max-width: 560px;
+            margin: 0 auto 1.2rem;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: #e9edf2;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            color: #35424e;
+            border: 1px solid #d5dce3;
+        }
+
+        /* 卡片通用 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 1.8rem 1.6rem;
+            border: 1px solid #e0e6ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.9rem;
+            color: #1f2937;
+            border-left: 4px solid #93a5b8;
+            padding-left: 0.8rem;
+        }
+        .card p, .card li {
+            color: #2d3748;
+            font-size: 0.95rem;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+        .card ul li {
+            padding: 0.4rem 0 0.4rem 1.2rem;
+            position: relative;
+        }
+        .card ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #758696;
+        }
+
+        /* 全宽卡片 */
+        .wide-card {
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 1.8rem 2rem;
+            border: 1px solid #e0e6ed;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            margin-bottom: 1.5rem;
+        }
+        .wide-card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1f2937;
+            border-left: 4px solid #93a5b8;
+            padding-left: 0.8rem;
+        }
+
+        /* 场景卡片 */
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+        }
+        .scene-item {
+            background: #f8faff;
+            border-radius: 16px;
+            padding: 1rem 1rem 1.2rem;
+            border: 1px solid #e4e9f0;
+        }
+        .scene-item .icon {
+            font-size: 1.6rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .scene-item h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: #1f2937;
+        }
+        .scene-item p {
+            font-size: 0.88rem;
+            color: #3b4652;
+        }
+
+        /* 提示区 */
+        .notice {
+            background: #f0f4fa;
+            border-radius: 20px;
+            padding: 1.6rem 1.8rem;
+            border: 1px solid #dae0e8;
+            margin: 1.8rem 0;
+        }
+        .notice strong {
+            color: #1f2a36;
+        }
+
+        /* FAQ 摘要 */
+        .faq-compact {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .faq-row {
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+            font-size: 0.93rem;
+            padding: 0.3rem 0;
+            border-bottom: 1px solid #e7edf3;
+        }
+        .faq-row:last-child {
+            border-bottom: 0;
+        }
+        .faq-q {
+            font-weight: 600;
+            color: #1f2a36;
+            min-width: 4.5rem;
+        }
+        .faq-a {
+            color: #3d4a5a;
+        }
+
+        /* 链接外观 */
+        a {
+            color: #2a5f8a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color .15s;
+        }
+        a:hover {
+            border-bottom-color: #2a5f8a;
+        }
+
+        /* 页脚 */
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6d7a89;
+            margin-top: 2.8rem;
+            border-top: 1px solid #dce2e9;
+            padding-top: 2rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 700px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .scene-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .scene-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero {
+                padding: 2rem 1rem;
+            }
+            .wide-card {
+                padding: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <h1>熊猫体育</h1>
+        <div class="sub">专注运动信息整合，帮你快速识别赛事结构与数据要点</div>
+        <span class="badge">产品说明 · 2025</span>
+    </div>
+
+    <!-- 两列摘要 + 亮点 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>一句话摘要</h3>
+            <p><a href="https://c-zh-pandasports.com">熊猫体育</a> 是一个以运动赛事信息聚合为主的轻量工具型站点。它不提供投注、不引导博彩，也不渲染情绪——只把赛事结构、对阵、数据趋势用清晰的方式整理出来。适合想自己判断、不想被算法推着走的运动爱好者。</p>
+        </div>
+        <div class="card">
+            <h3>核心特点</h3>
+            <ul>
+                <li>赛事信息结构化呈现，减少无效浏览</li>
+                <li>页面加载快，无冗余弹窗与自动播放</li>
+                <li>数据维度偏重客观记录，而非预测</li>
+                <li>界面克制，操作路径短</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 场景卡片 (三列) -->
+    <div class="wide-card">
+        <h3>适合哪些使用场景</h3>
+        <div class="scene-grid">
+            <div class="scene-item">
+                <span class="icon">🏟️</span>
+                <h4>赛前快速浏览</h4>
+                <p>不刷大量列表，只看当天的重点对阵与基础数据。</p>
+            </div>
+            <div class="scene-item">
+                <span class="icon">📋</span>
+                <h4>赛后回顾比对</h4>
+                <p>查看已结束赛事的统计摘要，方便复盘或记录。</p>
+            </div>
+            <div class="scene-item">
+                <span class="icon">🔍</span>
+                <h4>探索不熟悉的联赛</h4>
+                <p>通过结构清晰的页面，快速了解某联赛的赛制与近期走向。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 使用建议 + 提示合并 -->
+    <div class="wide-card">
+        <h3>使用建议</h3>
+        <p style="margin-bottom: 0.6rem;">建议将 <a href="https://c-zh-pandasports.com">熊猫体育</a> 作为信息参考渠道之一。你可以结合官方数据源或运动社区讨论，交叉验证后再形成自己的判断。网站本身不存储用户数据，不要求注册，也没有个性化推送——浏览体验相对安静。</p>
+        <div class="notice">
+            <strong>一点说明：</strong> 本页面为产品介绍性质，站点本身保持中立信息呈现。如果你发现某些内容指向不明确，可以尝试刷新或检查网络环境。功能细节会持续迭代。
+        </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="card" style="grid-column: 1 / -1; margin-bottom: 0;">
+        <h3>常见疑问摘要</h3>
+        <div class="faq-compact">
+            <div class="faq-row">
+                <span class="faq-q">需要注册吗？</span>
+                <span class="faq-a">不需要，当前版本可直接浏览。</span>
+            </div>
+            <div class="faq-row">
+                <span class="faq-q">数据更新频率？</span>
+                <span class="faq-a">赛事期间通常保持实时或准实时同步，具体视信号源而定。</span>
+            </div>
+            <div class="faq-row">
+                <span class="faq-q">有移动端适配吗？</span>
+                <span class="faq-a">有，页面自带响应式布局，手机浏览器可直接使用。</span>
+            </div>
+            <div class="faq-row">
+                <span class="faq-q">是否包含所有运动？</span>
+                <span class="faq-a">覆盖主流团队及个人项目，部分小众联赛可能暂未收录。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>© 2025 · 独立产品说明页</span>
+    </div>
+</div>
+</body>
+</html>
